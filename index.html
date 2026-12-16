@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>時安日報 SHIH-AN DAILY｜數位報刊典藏館</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper-bg: #F6F1E7;
+    --paper-card: #EFE8D8;
+    --ink-main: #1F1C18;
+    --ink-sub: #4A443C;
+    --ink-muted: #756D62;
+    --accent-red: #8B261D;
+    --accent-gold: #9A7336;
+    --border-dark: #2B2620;
+    --border-light: #C8BEA9;
+    --base-font-size: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: var(--base-font-size); scroll-behavior: smooth; }
+  body {
+    background-color: #DCD3C1;
+    background-image: radial-gradient(#C7BCA6 0.75px, transparent 0.75px);
+    background-size: 18px 18px;
+    color: var(--ink-main);
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.75;
+    padding: 24px 16px 60px;
+  }
+  .newspaper-sheet {
+    max-width: 1120px;
+    margin: 0 auto;
+    background-color: var(--paper-bg);
+    box-shadow: 0 14px 40px rgba(31, 28, 24, 0.18), 0 0 0 1px rgba(43, 38, 32, 0.15);
+    padding: 32px 44px 48px;
+  }
+  .archive-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--paper-card);
+    border: 1px solid var(--border-dark);
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .archive-left, .archive-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .archive-select, .search-input {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.88rem;
+    padding: 5px 10px;
+    border: 1px solid var(--border-dark);
+    background: var(--paper-bg);
+    color: var(--ink-main);
+  }
+  .search-input { width: 220px; font-family: 'Noto Sans TC', sans-serif; }
+  .search-results {
+    display: none;
+    background: #FFFDF8;
+    border: 1px solid var(--accent-red);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  .search-results.active { display: block; }
+  .search-hit {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-light);
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .search-hit:hover { background: var(--paper-card); padding-left: 6px; }
+  .search-hit:last-child { border-bottom: none; }
+  mark { background: #F6D365; color: var(--ink-main); padding: 0 2px; border-radius: 2px; }
+
+  .utility-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.85rem;
+    color: var(--ink-sub);
+  }
+  .edition-badge { font-family: 'Noto Serif TC', serif; letter-spacing: 0.08em; font-weight: 600; }
+  .controls-group { display: flex; align-items: center; gap: 6px; }
+  .ctrl-btn {
+    background: var(--paper-card);
+    border: 1px solid var(--border-dark);
+    color: var(--ink-main);
+    padding: 4px 10px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ctrl-btn:hover, .ctrl-btn.active { background: var(--ink-main); color: var(--paper-bg); }
+
+  .masthead {
+    text-align: center;
+    padding: 12px 0 18px;
+    border-top: 3px double var(--border-dark);
+    border-bottom: 3px double var(--border-dark);
+    margin-bottom: 24px;
+  }
+  .masthead-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.28em;
+    color: var(--accent-red);
+    font-weight: 700;
+  }
+  .masthead-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    line-height: 1.15;
+    margin: 4px 0;
+  }
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-dark);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.88rem;
+    color: var(--ink-sub);
+  }
+  .main-grid { display: grid; grid-template-columns: 2.15fr 1fr; gap: 28px; align-items: start; }
+  .left-column { border-right: 1px solid var(--border-light); padding-right: 28px; }
+  .section-kicker {
+    display: inline-block;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--paper-bg);
+    background-color: var(--accent-red);
+    padding: 2px 9px;
+    margin-bottom: 8px;
+  }
+  .section-kicker.ink { background-color: var(--ink-main); }
+  .section-kicker.gold { background-color: var(--accent-gold); }
+  h2.article-headline { font-family: 'Noto Serif TC', serif; font-size: 1.52rem; font-weight: 900; line-height: 1.35; margin-bottom: 10px; }
+  h3.sub-headline { font-family: 'Noto Serif TC', serif; font-size: 1.12rem; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+  .article-lead {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.02rem;
+    color: var(--ink-sub);
+    border-left: 3px solid var(--accent-red);
+    padding-left: 12px;
+    margin-bottom: 16px;
+  }
+  .divider-double { border: 0; border-top: 3px double var(--border-dark); margin: 26px 0; }
+  .finance-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px; }
+  .finance-col:first-child { border-right: 1px dashed var(--border-light); padding-right: 18px; }
+  .news-list { list-style: none; }
+  .news-list li { margin-bottom: 12px; font-size: 0.95rem; text-align: justify; }
+  .news-list li strong { font-family: 'Noto Serif TC', serif; }
+
+  .analyst-box {
+    background-color: var(--paper-card);
+    border-top: 2px solid var(--border-dark);
+    border-bottom: 2px solid var(--border-dark);
+    padding: 18px 20px;
+    margin-top: 18px;
+  }
+  .quote-item { margin-bottom: 12px; padding-left: 12px; border-left: 2px solid var(--ink-muted); font-size: 0.94rem; }
+  .quote-author { font-family: 'Noto Serif TC', serif; font-weight: 700; color: var(--accent-red); }
+  .deep-read-toggle {
+    margin-top: 8px;
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    padding: 6px 14px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .deep-read-toggle:hover { background: var(--ink-main); color: var(--paper-bg); }
+  .deep-read-content { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-dark); font-size: 0.94rem; color: var(--ink-sub); }
+  .deep-read-content.open { display: block; }
+
+  .world-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .world-item { background: rgba(239, 232, 216, 0.55); border: 1px solid var(--border-light); padding: 14px 16px; }
+  .world-item p { font-size: 0.93rem; color: var(--ink-sub); text-align: justify; }
+
+  .weather-box, .feature-card { background-color: var(--paper-card); border: 1px solid var(--border-dark); padding: 16px 18px; margin-bottom: 22px; }
+  .weather-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 10px; }
+  .weather-temp { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 900; color: var(--accent-red); }
+  .weather-stats { display: flex; gap: 12px; font-size: 0.85rem; color: var(--ink-sub); margin-bottom: 10px; flex-wrap: wrap; }
+  .weather-tip { font-size: 0.92rem; background: rgba(255,255,255,0.45); padding: 8px 10px; border-left: 2px solid var(--accent-gold); }
+
+  .feature-list { list-style: none; margin-top: 10px; }
+  .feature-list li { padding: 9px 0; border-bottom: 1px dashed var(--border-light); font-size: 0.9rem; color: var(--ink-sub); }
+  .feature-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .feature-tag { display: inline-block; font-size: 0.74rem; font-family: 'Noto Serif TC', serif; font-weight: 700; color: var(--accent-red); border: 1px solid var(--accent-red); padding: 0 5px; margin-right: 5px; }
+
+  .editorial-note { border: 2px solid var(--border-dark); padding: 18px; position: relative; }
+  .editorial-text { font-family: 'Noto Serif TC', serif; font-size: 0.98rem; line-height: 1.85; padding-top: 6px; }
+  .editorial-sign { text-align: right; font-family: 'Noto Serif TC', serif; font-size: 0.86rem; font-weight: 700; color: var(--ink-sub); margin-top: 12px; }
+  .paper-footer { margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--border-dark); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--ink-muted); font-family: 'Noto Serif TC', serif; }
+
+  body.focus-mode .world-section, body.focus-mode .right-column { opacity: 0.32; transition: opacity 0.25s ease; }
+  body.focus-mode .world-section:hover, body.focus-mode .right-column:hover { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .newspaper-sheet { padding: 20px 16px 36px; }
+    .main-grid, .finance-columns, .world-grid { grid-template-columns: 1fr; }
+    .left-column { border-right: none; padding-right: 0; border-bottom: 2px solid var(--border-dark); padding-bottom: 24px; }
+    .finance-col:first-child { border-right: none; border-bottom: 1px dashed var(--border-light); padding-right: 0; padding-bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="newspaper-sheet">
+  <!-- 典藏切換與搜尋列 -->
+  <div class="archive-bar">
+    <div class="archive-left">
+      <strong style="font-family:'Noto Serif TC',serif;font-size:0.9rem;">📚 報刊典藏：</strong>
+      <select id="issue-select" class="archive-select" onchange="loadIssueByIndex(this.value)"></select>
+      <button class="ctrl-btn" onclick="stepIssue(1)">◀ 前一期</button>
+      <button class="ctrl-btn" onclick="stepIssue(-1)">後一期 ▶</button>
+    </div>
+    <div class="archive-right">
+      <input type="text" id="search-box" class="search-input" placeholder="搜尋全報重點（如：台積電、雨）..." oninput="handleSearch(this.value)">
+      <button class="ctrl-btn" onclick="clearSearch()">清除</button>
+    </div>
+  </div>
+
+  <!-- 搜尋結果區 -->
+  <div id="search-results" class="search-results"></div>
+
+  <!-- 字級與專注控制列 -->
+  <div class="utility-bar">
+    <div class="edition-badge" id="edition-badge">載入報刊中...</div>
+    <div class="controls-group">
+      <span>字級：</span>
+      <button class="ctrl-btn" onclick="setFontSize(14.5, this)">小</button>
+      <button class="ctrl-btn active" onclick="setFontSize(16, this)">中</button>
+      <button class="ctrl-btn" onclick="setFontSize(18, this)">大</button>
+      <button class="ctrl-btn" id="btn-focus" onclick="toggleFocus()">財經專注模式</button>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-sub">THE SHIH-AN MORNING CHRONICLE • DIGITAL ARCHIVE</div>
+    <h1 class="masthead-title">時安日報</h1>
+    <div class="masthead-meta">
+      <span id="meta-date"></span>
+      <span id="meta-lunar"></span>
+      <span>時安編輯室 敬編</span>
+    </div>
+  </header>
+
+  <div class="main-grid" id="paper-body">
+    <main class="left-column">
+      <article>
+        <span class="section-kicker">頭版財經要聞</span>
+        <h2 class="article-headline" id="headline"></h2>
+        <p class="article-lead" id="lead"></p>
+
+        <div class="finance-columns">
+          <section class="finance-col">
+            <h3 class="sub-headline">🇺🇸 美股焦點與科技動態</h3>
+            <ul class="news-list" id="us-news"></ul>
+          </section>
+          <section class="finance-col">
+            <h3 class="sub-headline">🇹🇼 台股盤勢與籌碼風向</h3>
+            <ul class="news-list" id="tw-news"></ul>
+          </section>
+        </div>
+
+        <div class="analyst-box">
+          <span class="section-kicker ink">名家觀點與市場預測統整</span>
+          <div id="analysts"></div>
+          <button class="deep-read-toggle" onclick="toggleDeepRead(this)">
+            <span>＋ 展開編輯室今日盤勢研判與操作策略</span>
+          </button>
+          <div class="deep-read-content" id="deep-read"></div>
+        </div>
+      </article>
+
+      <hr class="divider-double">
+
+      <section class="world-section">
+        <span class="section-kicker gold">世界萬花筒・精選國際新聞</span>
+        <h2 class="article-headline" style="font-size:1.3rem;" id="world-headline"></h2>
+        <div class="world-grid" id="world-news"></div>
+      </section>
+    </main>
+
+    <aside class="right-column">
+      <section class="weather-box">
+        <span class="section-kicker">今日澳門氣象</span>
+        <div class="weather-header">
+          <strong style="font-family:'Noto Serif TC',serif;font-size:1.05rem;" id="w-summary"></strong>
+          <span class="weather-temp" id="w-temp"></span>
+        </div>
+        <div class="weather-stats">
+          <span id="w-humidity"></span>
+          <span id="w-wind"></span>
+          <span id="w-uv"></span>
+        </div>
+        <div class="weather-tip" id="w-tip"></div>
+      </section>
+
+      <section class="feature-card">
+        <span class="section-kicker gold" id="f-kicker"></span>
+        <h3 class="sub-headline" style="margin-top:4px;" id="f-title"></h3>
+        <p style="font-size:0.87rem;color:var(--ink-sub);" id="f-intro"></p>
+        <ul class="feature-list" id="f-items"></ul>
+      </section>
+
+      <section class="editorial-note">
+        <span class="section-kicker ink">時安編輯室・今日小語</span>
+        <p class="editorial-text" id="editorial"></p>
+        <div class="editorial-sign" id="sign"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="paper-footer">
+    <span>※ 本刊財經資訊與學者觀點僅供新聞整理與參考，不構成任何投資買賣建議。</span>
+    <span>SHIH-AN DAILY • 專屬於雪兒的雲端報刊典藏館</span>
+  </footer>
+</div>
+
+<script>
+  let allIssues = [];
+  let currentIndex = 0;
+  let currentKeyword = '';
+
+  async function initArchive() {
+    try {
+      const res = await fetch('./issues.json?v=' + Date.now());
+      allIssues = await res.json();
+      const select = document.getElementById('issue-select');
+      select.innerHTML = allIssues.map((item, idx) =>
+        `<option value="${idx}">第 ${item.issue} 號｜${item.date}</option>`
+      ).join('');
+      renderIssue(0);
+    } catch (e) {
+      document.getElementById('edition-badge').textContent = '無法讀取 issues.json，請確認檔案已上傳';
+    }
+  }
+
+  function highlight(text, kw) {
+    if (!kw) return text;
+    const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+  }
+
+  function renderIssue(idx) {
+    if (!allIssues[idx]) return;
+    currentIndex = idx;
+    document.getElementById('issue-select').value = idx;
+    const d = allIssues[idx];
+    const kw = currentKeyword;
+
+    document.getElementById('edition-badge').textContent = `${d.edition} ｜ 第 ${d.issue} 號`;
+    document.getElementById('meta-date').textContent = `西元 ${d.date}`;
+    document.getElementById('meta-lunar').textContent = d.lunar;
+    document.getElementById('headline').innerHTML = highlight(d.headline, kw);
+    document.getElementById('lead').innerHTML = highlight(d.lead, kw);
+
+    document.getElementById('us-news').innerHTML = d.us_news.map(n =>
+      `<li><strong>${highlight(n.title, kw)}：</strong>${highlight(n.text, kw)}</li>`
+    ).join('');
+    document.getElementById('tw-news').innerHTML = d.tw_news.map(n =>
+      `<li><strong>${highlight(n.title, kw)}：</strong>${highlight(n.text, kw)}</li>`
+    ).join('');
+
+    document.getElementById('analysts').innerHTML = d.analysts.map(a =>
+      `<div class="quote-item"><span class="quote-author">${highlight(a.author, kw)}：</span>${highlight(a.view, kw)}</div>`
+    ).join('');
+    document.getElementById('deep-read').innerHTML = d.deep_read.map(p =>
+      `<p style="margin-bottom:8px;">${highlight(p, kw)}</p>`
+    ).join('');
+
+    document.getElementById('world-headline').innerHTML = highlight(d.world_headline, kw);
+    document.getElementById('world-news').innerHTML = d.world_news.map(w =>
+      `<div class="world-item"><h3 class="sub-headline">${highlight(w.title, kw)}</h3><p>${highlight(w.text, kw)}</p></div>`
+    ).join('');
+
+    document.getElementById('w-summary').innerHTML = highlight(d.weather.summary, kw);
+    document.getElementById('w-temp').textContent = d.weather.temp;
+    document.getElementById('w-humidity').textContent = `💧 濕度：${d.weather.humidity}`;
+    document.getElementById('w-wind').textContent = `🌬️ ${d.weather.wind}`;
+    document.getElementById('w-uv').textContent = `☀️ 紫外線：${d.weather.uv}`;
+    document.getElementById('w-tip').innerHTML = `<strong>出門提醒：</strong>${highlight(d.weather.tip, kw)}`;
+
+    document.getElementById('f-kicker').textContent = d.feature.kicker;
+    document.getElementById('f-title').innerHTML = highlight(d.feature.title, kw);
+    document.getElementById('f-intro').innerHTML = highlight(d.feature.intro, kw);
+    document.getElementById('f-items').innerHTML = d.feature.items.map(i =>
+      `<li><span class="feature-tag">${highlight(i.tag, kw)}</span><strong>${highlight(i.title, kw)}：</strong>${highlight(i.text, kw)}</li>`
+    ).join('');
+
+    document.getElementById('editorial').innerHTML = highlight(d.editorial, kw);
+    document.getElementById('sign').textContent = d.sign;
+  }
+
+  function loadIssueByIndex(idx) { renderIssue(Number(idx)); }
+  function stepIssue(delta) {
+    const next = currentIndex + delta;
+    if (next >= 0 && next < allIssues.length) renderIssue(next);
+  }
+
+  function handleSearch(val) {
+    currentKeyword = val.trim();
+    const box = document.getElementById('search-results');
+    if (!currentKeyword) {
+      box.classList.remove('active');
+      renderIssue(currentIndex);
+      return;
+    }
+    const hits = [];
+    allIssues.forEach((item, idx) => {
+      const fullText = JSON.stringify(item);
+      if (fullText.toLowerCase().includes(currentKeyword.toLowerCase())) {
+        hits.push({ idx, issue: item.issue, date: item.date, headline: item.headline });
+      }
+    });
+    box.classList.add('active');
+    if (hits.length === 0) {
+      box.innerHTML = `<div style="font-size:0.9rem;color:var(--ink-sub);">找不到包含「<strong>${currentKeyword}</strong>」的期數。</div>`;
+    } else {
+      box.innerHTML = `<div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;color:var(--accent-red);">🔍 共在 ${hits.length} 期報紙中找到「${currentKeyword}」（點擊可直接跳轉並標亮）：</div>` +
+        hits.map(h => `<div class="search-hit" onclick="jumpToHit(${h.idx})"><strong>第 ${h.issue} 號（${h.date}）</strong> — ${highlight(h.headline, currentKeyword)}</div>`).join('');
+    }
+    renderIssue(currentIndex);
+  }
+
+  function jumpToHit(idx) {
+    renderIssue(idx);
+    document.getElementById('deep-read').classList.add('open');
+  }
+
+  function clearSearch() {
+    document.getElementById('search-box').value = '';
+    handleSearch('');
+  }
+
+  function setFontSize(px, btnEl) {
+    document.documentElement.style.setProperty('--base-font-size', px + 'px');
+    document.querySelectorAll('.controls-group .ctrl-btn').forEach(b => { if (!b.id.includes('focus')) b.classList.remove('active'); });
+    if (btnEl) btnEl.classList.add('active');
+  }
+  function toggleFocus() {
+    document.body.classList.toggle('focus-mode');
+    const btn = document.getElementById('btn-focus');
+    btn.classList.toggle('active');
+    btn.textContent = document.body.classList.contains('focus-mode') ? '還原全版閱讀' : '財經專注模式';
+  }
+  function toggleDeepRead(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    btn.querySelector('span').textContent = isOpen ? '－ 收合編輯室今日盤勢研判' : '＋ 展開編輯室今日盤勢研判與操作策略';
+  }
+
+  initArchive();
+</script>
+</body>
+</html>
