@@ -250,7 +250,7 @@
   .world-item { background: rgba(239, 233, 220, 0.55); border: 1px solid var(--border-light); border-radius: 6px; padding: 14px; }
   .world-item p { font-size: 0.91rem; color: var(--ink-sub); }
 
-  /* 右側小物／美甲專欄（含實拍美照圖卡） */
+  /* 右側小物／美甲專欄（含穩定實拍美照與保底插畫圖卡） */
   .feature-card { background-color: var(--paper-card); border: 1px solid var(--border-dark); border-radius: 6px; padding: 16px; margin-bottom: 20px; }
   .feature-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
   .feature-item-card {
@@ -260,18 +260,38 @@
     overflow: hidden;
   }
   .feature-visual {
-    height: 150px;
+    height: 155px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
   }
   .feature-visual img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
+    z-index: 2;
+  }
+  .fallback-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    z-index: 1;
+    color: var(--ink-sub);
+  }
+  .fallback-art svg { width: 54px; height: 54px; }
+  .fallback-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
   }
   .feature-body { padding: 11px 13px; }
   .feature-tag {
@@ -409,7 +429,7 @@
     </main>
 
     <aside class="right-column">
-      <!-- 小物／美甲／美學選品（附實拍美照圖卡） -->
+      <!-- 小物／美甲／美學選品（雙重保底實拍美照圖卡） -->
       <section class="feature-card">
         <span class="section-kicker gold" id="f-kicker"></span>
         <h3 class="sub-headline" style="margin-top:4px;" id="f-title"></h3>
@@ -437,9 +457,18 @@
   let currentKeyword = '';
 
   const cardThemes = [
-    { bg: 'linear-gradient(135deg, #F5E6E8 0%, #EAD7D1 100%)' },
-    { bg: 'linear-gradient(135deg, #E8ECEF 0%, #D9E2EC 100%)' },
-    { bg: 'linear-gradient(135deg, #F3EAD8 0%, #E6D7BE 100%)' }
+    {
+      bg: 'linear-gradient(135deg, #F5E6E8 0%, #EAD7D1 100%)',
+      svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="16" y="12" width="32" height="40" rx="16" fill="#FFFDF9" stroke="#C98A8B" stroke-width="2"/><path d="M22 30 C22 20, 42 20, 42 30 L42 42 C42 48, 22 48, 22 42 Z" fill="#E5989B" opacity="0.7"/></svg>`
+    },
+    {
+      bg: 'linear-gradient(135deg, #E8ECEF 0%, #D9E2EC 100%)',
+      svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" fill="#FFFDF9" stroke="#7A93AC" stroke-width="2"/><path d="M22 36 Q32 22 42 36" stroke="#B07D62" stroke-width="2.5" stroke-linecap="round"/></svg>`
+    },
+    {
+      bg: 'linear-gradient(135deg, #F3EAD8 0%, #E6D7BE 100%)',
+      svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="14" y="16" width="16" height="32" rx="5" fill="#B07D62"/><rect x="34" y="16" width="16" height="32" rx="5" fill="#FFFDF9" stroke="#B07D62" stroke-width="2"/></svg>`
+    }
   ];
 
   async function initArchive() {
@@ -508,12 +537,17 @@
     document.getElementById('f-items').innerHTML = d.feature.items.map((item, i) => {
       const theme = cardThemes[i % cardThemes.length];
       const searchQuery = encodeURIComponent(item.title);
-      const imgKw = encodeURIComponent(item.image_keyword || item.title);
-      const photoUrl = `https://loremflickr.com/600/360/${imgKw}?lock=${(d.issue || 350) * 10 + i}`;
+      const seed = `shihan-${d.issue || 350}-${i}`;
+      const photoUrl = `https://picsum.photos/seed/${seed}/600/360`;
+      const enLabel = item.image_keyword || item.tag || 'AESTHETIC CURATION';
       return `
         <div class="feature-item-card">
           <div class="feature-visual" style="background:${theme.bg};">
-            <img src="${photoUrl}" alt="${item.title}" onerror="this.style.display='none'">
+            <div class="fallback-art">
+              ${theme.svg}
+              <span class="fallback-label">${enLabel}</span>
+            </div>
+            <img src="${photoUrl}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">
           </div>
           <div class="feature-body">
             <div>
@@ -521,7 +555,7 @@
               <span class="feature-item-title">${highlight(item.title, kw)}</span>
             </div>
             <p class="feature-item-text">${highlight(item.text, kw)}</p>
-            <a class="visual-search-link" href="https://www.google.com/search?tbm=isch&q=${searchQuery}" target="_blank" rel="noopener">🔍 查看更多同款實拍圖 →</a>
+            <a class="visual-search-link" href="https://www.google.com/search?tbm=isch&q=${searchQuery}" target="_blank" rel="noopener">🔍 查看同款實拍美圖 →</a>
           </div>
         </div>
       `;
