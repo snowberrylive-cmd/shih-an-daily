@@ -4,48 +4,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>時安日報 SHIH-AN DAILY｜數位報刊典藏館</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper-bg: #F6F1E7;
-    --paper-card: #EFE8D8;
-    --ink-main: #1F1C18;
-    --ink-sub: #4A443C;
-    --ink-muted: #756D62;
-    --accent-red: #8B261D;
+    --paper-bg: #F7F3EB;
+    --paper-card: #EFE9DC;
+    --ink-main: #1D1D1F;
+    --ink-sub: #424245;
+    --ink-muted: #6E6E73;
+    --accent-red: #9E2A2B;
     --accent-gold: #9A7336;
-    --border-dark: #2B2620;
-    --border-light: #C8BEA9;
+    --border-dark: #2C2925;
+    --border-light: #D2C9B8;
     --base-font-size: 16px;
+    --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Hiragino Sans GB", "Microsoft JhengHei", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { font-size: var(--base-font-size); scroll-behavior: smooth; }
   body {
-    background-color: #DCD3C1;
-    background-image: radial-gradient(#C7BCA6 0.75px, transparent 0.75px);
-    background-size: 18px 18px;
+    background-color: #DFD7C8;
     color: var(--ink-main);
-    font-family: 'Noto Sans TC', sans-serif;
-    line-height: 1.75;
-    padding: 24px 16px 60px;
+    font-family: var(--apple-font);
+    line-height: 1.72;
+    padding: 20px 14px 64px;
+    -webkit-font-smoothing: antialiased;
   }
   .newspaper-sheet {
     max-width: 1120px;
     margin: 0 auto;
     background-color: var(--paper-bg);
-    box-shadow: 0 14px 40px rgba(31, 28, 24, 0.18), 0 0 0 1px rgba(43, 38, 32, 0.15);
-    padding: 32px 44px 48px;
+    box-shadow: 0 12px 36px rgba(29, 29, 31, 0.14), 0 0 0 1px rgba(44, 41, 37, 0.12);
+    padding: 28px 36px 44px;
+    border-radius: 6px;
   }
+
+  /* 典藏與搜尋列 */
   .archive-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     background: var(--paper-card);
     border: 1px solid var(--border-dark);
+    border-radius: 6px;
     padding: 10px 14px;
     margin-bottom: 14px;
   }
@@ -56,78 +57,81 @@
     flex-wrap: wrap;
   }
   .archive-select, .search-input {
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--apple-font);
     font-size: 0.88rem;
-    padding: 5px 10px;
+    padding: 6px 10px;
     border: 1px solid var(--border-dark);
-    background: var(--paper-bg);
+    border-radius: 4px;
+    background: #FFFDF9;
     color: var(--ink-main);
   }
-  .search-input { width: 220px; font-family: 'Noto Sans TC', sans-serif; }
+  .search-input { width: 220px; }
   .search-results {
     display: none;
-    background: #FFFDF8;
-    border: 1px solid var(--accent-red);
+    background: #FFFDF9;
+    border: 1.5px solid var(--accent-red);
+    border-radius: 6px;
     padding: 14px 18px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .search-results.active { display: block; }
   .search-hit {
-    padding: 8px 0;
+    padding: 8px 4px;
     border-bottom: 1px dashed var(--border-light);
     cursor: pointer;
     font-size: 0.9rem;
   }
-  .search-hit:hover { background: var(--paper-card); padding-left: 6px; }
+  .search-hit:hover { background: var(--paper-card); }
   .search-hit:last-child { border-bottom: none; }
-  mark { background: #F6D365; color: var(--ink-main); padding: 0 2px; border-radius: 2px; }
+  mark { background: #F8D568; color: var(--ink-main); padding: 0 3px; border-radius: 3px; }
 
+  /* 工具列 */
   .utility-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     padding-bottom: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     border-bottom: 1px solid var(--border-light);
     font-size: 0.85rem;
     color: var(--ink-sub);
   }
-  .edition-badge { font-family: 'Noto Serif TC', serif; letter-spacing: 0.08em; font-weight: 600; }
+  .edition-badge { font-weight: 600; letter-spacing: 0.03em; }
   .controls-group { display: flex; align-items: center; gap: 6px; }
   .ctrl-btn {
     background: var(--paper-card);
     border: 1px solid var(--border-dark);
+    border-radius: 4px;
     color: var(--ink-main);
     padding: 4px 10px;
-    font-family: 'Noto Serif TC', serif;
+    font-family: var(--apple-font);
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
   }
   .ctrl-btn:hover, .ctrl-btn.active { background: var(--ink-main); color: var(--paper-bg); }
 
+  /* 報頭 */
   .masthead {
     text-align: center;
-    padding: 12px 0 18px;
-    border-top: 3px double var(--border-dark);
-    border-bottom: 3px double var(--border-dark);
-    margin-bottom: 24px;
+    padding: 10px 0 16px;
+    border-top: 2.5px solid var(--border-dark);
+    border-bottom: 2.5px solid var(--border-dark);
+    margin-bottom: 18px;
   }
   .masthead-sub {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.88rem;
-    letter-spacing: 0.28em;
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
     color: var(--accent-red);
     font-weight: 700;
   }
   .masthead-title {
-    font-family: 'Noto Serif TC', serif;
-    font-size: clamp(2.4rem, 5vw, 3.8rem);
-    font-weight: 900;
-    letter-spacing: 0.22em;
-    line-height: 1.15;
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
     margin: 4px 0;
   }
   .masthead-meta {
@@ -135,96 +139,179 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid var(--border-dark);
-    font-family: 'Noto Serif TC', serif;
-    font-size: 0.88rem;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.86rem;
     color: var(--ink-sub);
+    font-weight: 500;
   }
-  .main-grid { display: grid; grid-template-columns: 2.15fr 1fr; gap: 28px; align-items: start; }
-  .left-column { border-right: 1px solid var(--border-light); padding-right: 28px; }
+
+  /* 置頂天氣橫幅 */
+  .weather-banner {
+    background: var(--paper-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .weather-main-info {
+    border-right: 1px solid var(--border-light);
+    padding-right: 16px;
+    min-width: 190px;
+  }
+  .weather-temp-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .weather-temp {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--accent-red);
+  }
+  .weather-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--ink-sub);
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .weather-tip {
+    font-size: 0.92rem;
+    color: var(--ink-main);
+    line-height: 1.65;
+  }
+
+  /* 雙欄主版面 */
+  .main-grid { display: grid; grid-template-columns: 2fr 1.05fr; gap: 28px; align-items: start; }
+  .left-column { border-right: 1px solid var(--border-light); padding-right: 26px; }
   .section-kicker {
     display: inline-block;
-    font-family: 'Noto Serif TC', serif;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--paper-bg);
+    letter-spacing: 0.08em;
+    color: #FFFDF9;
     background-color: var(--accent-red);
     padding: 2px 9px;
+    border-radius: 3px;
     margin-bottom: 8px;
   }
   .section-kicker.ink { background-color: var(--ink-main); }
   .section-kicker.gold { background-color: var(--accent-gold); }
-  h2.article-headline { font-family: 'Noto Serif TC', serif; font-size: 1.52rem; font-weight: 900; line-height: 1.35; margin-bottom: 10px; }
-  h3.sub-headline { font-family: 'Noto Serif TC', serif; font-size: 1.12rem; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+
+  h2.article-headline { font-size: 1.42rem; font-weight: 800; line-height: 1.4; margin-bottom: 10px; }
+  h3.sub-headline { font-size: 1.08rem; font-weight: 700; line-height: 1.45; margin-bottom: 8px; }
   .article-lead {
-    font-family: 'Noto Serif TC', serif;
-    font-size: 1.02rem;
+    font-size: 0.98rem;
     color: var(--ink-sub);
     border-left: 3px solid var(--accent-red);
     padding-left: 12px;
     margin-bottom: 16px;
   }
-  .divider-double { border: 0; border-top: 3px double var(--border-dark); margin: 26px 0; }
-  .finance-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px; }
-  .finance-col:first-child { border-right: 1px dashed var(--border-light); padding-right: 18px; }
+  .divider-line { border: 0; border-top: 1.5px solid var(--border-dark); margin: 24px 0; }
+  .finance-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+  .finance-col:first-child { border-right: 1px dashed var(--border-light); padding-right: 16px; }
   .news-list { list-style: none; }
-  .news-list li { margin-bottom: 12px; font-size: 0.95rem; text-align: justify; }
-  .news-list li strong { font-family: 'Noto Serif TC', serif; }
+  .news-list li { margin-bottom: 12px; font-size: 0.94rem; }
+  .news-list li strong { font-weight: 700; color: var(--ink-main); }
 
   .analyst-box {
     background-color: var(--paper-card);
-    border-top: 2px solid var(--border-dark);
-    border-bottom: 2px solid var(--border-dark);
-    padding: 18px 20px;
-    margin-top: 18px;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-top: 16px;
   }
-  .quote-item { margin-bottom: 12px; padding-left: 12px; border-left: 2px solid var(--ink-muted); font-size: 0.94rem; }
-  .quote-author { font-family: 'Noto Serif TC', serif; font-weight: 700; color: var(--accent-red); }
+  .quote-item { margin-bottom: 11px; padding-left: 11px; border-left: 2.5px solid var(--ink-muted); font-size: 0.92rem; }
+  .quote-author { font-weight: 700; color: var(--accent-red); }
   .deep-read-toggle {
-    margin-top: 8px;
-    background: transparent;
+    margin-top: 6px;
+    background: #FFFDF9;
     border: 1px solid var(--border-dark);
+    border-radius: 4px;
     padding: 6px 14px;
-    font-family: 'Noto Serif TC', serif;
-    font-size: 0.86rem;
-    font-weight: 700;
+    font-family: var(--apple-font);
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
   }
   .deep-read-toggle:hover { background: var(--ink-main); color: var(--paper-bg); }
-  .deep-read-content { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-dark); font-size: 0.94rem; color: var(--ink-sub); }
+  .deep-read-content { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-dark); font-size: 0.92rem; color: var(--ink-sub); }
   .deep-read-content.open { display: block; }
 
-  .world-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .world-item { background: rgba(239, 232, 216, 0.55); border: 1px solid var(--border-light); padding: 14px 16px; }
-  .world-item p { font-size: 0.93rem; color: var(--ink-sub); text-align: justify; }
+  .world-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .world-item { background: rgba(239, 233, 220, 0.55); border: 1px solid var(--border-light); border-radius: 6px; padding: 14px; }
+  .world-item p { font-size: 0.91rem; color: var(--ink-sub); }
 
-  .weather-box, .feature-card { background-color: var(--paper-card); border: 1px solid var(--border-dark); padding: 16px 18px; margin-bottom: 22px; }
-  .weather-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 10px; }
-  .weather-temp { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 900; color: var(--accent-red); }
-  .weather-stats { display: flex; gap: 12px; font-size: 0.85rem; color: var(--ink-sub); margin-bottom: 10px; flex-wrap: wrap; }
-  .weather-tip { font-size: 0.92rem; background: rgba(255,255,255,0.45); padding: 8px 10px; border-left: 2px solid var(--accent-gold); }
+  /* 右側小物／美甲專欄（含實拍美照圖卡） */
+  .feature-card { background-color: var(--paper-card); border: 1px solid var(--border-dark); border-radius: 6px; padding: 16px; margin-bottom: 20px; }
+  .feature-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+  .feature-item-card {
+    background: #FFFDF9;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .feature-visual {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .feature-body { padding: 11px 13px; }
+  .feature-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-red);
+    background: rgba(158, 42, 43, 0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 5px;
+  }
+  .feature-item-title { font-weight: 700; font-size: 0.95rem; color: var(--ink-main); }
+  .feature-item-text { font-size: 0.88rem; color: var(--ink-sub); margin-top: 4px; line-height: 1.6; }
+  .visual-search-link {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-gold);
+  }
+  .visual-search-link:hover { color: var(--accent-red); border-color: var(--accent-red); }
 
-  .feature-list { list-style: none; margin-top: 10px; }
-  .feature-list li { padding: 9px 0; border-bottom: 1px dashed var(--border-light); font-size: 0.9rem; color: var(--ink-sub); }
-  .feature-list li:last-child { border-bottom: none; padding-bottom: 0; }
-  .feature-tag { display: inline-block; font-size: 0.74rem; font-family: 'Noto Serif TC', serif; font-weight: 700; color: var(--accent-red); border: 1px solid var(--accent-red); padding: 0 5px; margin-right: 5px; }
-
-  .editorial-note { border: 2px solid var(--border-dark); padding: 18px; position: relative; }
-  .editorial-text { font-family: 'Noto Serif TC', serif; font-size: 0.98rem; line-height: 1.85; padding-top: 6px; }
-  .editorial-sign { text-align: right; font-family: 'Noto Serif TC', serif; font-size: 0.86rem; font-weight: 700; color: var(--ink-sub); margin-top: 12px; }
-  .paper-footer { margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--border-dark); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--ink-muted); font-family: 'Noto Serif TC', serif; }
+  .editorial-note { border: 1.5px solid var(--border-dark); border-radius: 6px; padding: 16px; background: #FFFDF9; }
+  .editorial-text { font-size: 0.95rem; line-height: 1.8; margin-top: 4px; }
+  .editorial-sign { text-align: right; font-size: 0.85rem; font-weight: 600; color: var(--ink-sub); margin-top: 10px; }
+  .paper-footer { margin-top: 28px; padding-top: 12px; border-top: 1.5px solid var(--border-dark); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--ink-muted); }
 
   body.focus-mode .world-section, body.focus-mode .right-column { opacity: 0.32; transition: opacity 0.25s ease; }
   body.focus-mode .world-section:hover, body.focus-mode .right-column:hover { opacity: 1; }
 
   @media (max-width: 860px) {
-    .newspaper-sheet { padding: 20px 16px 36px; }
+    .newspaper-sheet { padding: 18px 16px 32px; }
+    .weather-banner { grid-template-columns: 1fr; gap: 10px; }
+    .weather-main-info { border-right: none; border-bottom: 1px solid var(--border-light); padding-right: 0; padding-bottom: 8px; }
     .main-grid, .finance-columns, .world-grid { grid-template-columns: 1fr; }
-    .left-column { border-right: none; padding-right: 0; border-bottom: 2px solid var(--border-dark); padding-bottom: 24px; }
-    .finance-col:first-child { border-right: none; border-bottom: 1px dashed var(--border-light); padding-right: 0; padding-bottom: 14px; }
+    .left-column { border-right: none; padding-right: 0; border-bottom: 1.5px solid var(--border-dark); padding-bottom: 22px; }
+    .finance-col:first-child { border-right: none; border-bottom: 1px dashed var(--border-light); padding-right: 0; padding-bottom: 12px; }
   }
 </style>
 </head>
@@ -233,21 +320,19 @@
   <!-- 典藏切換與搜尋列 -->
   <div class="archive-bar">
     <div class="archive-left">
-      <strong style="font-family:'Noto Serif TC',serif;font-size:0.9rem;">📚 報刊典藏：</strong>
+      <strong style="font-size:0.88rem;">📚 報刊典藏：</strong>
       <select id="issue-select" class="archive-select" onchange="loadIssueByIndex(this.value)"></select>
       <button class="ctrl-btn" onclick="stepIssue(1)">◀ 前一期</button>
       <button class="ctrl-btn" onclick="stepIssue(-1)">後一期 ▶</button>
     </div>
     <div class="archive-right">
-      <input type="text" id="search-box" class="search-input" placeholder="搜尋全報重點（如：台積電、雨）..." oninput="handleSearch(this.value)">
+      <input type="text" id="search-box" class="search-input" placeholder="搜尋重點（如：台積電、美甲、雨）" oninput="handleSearch(this.value)">
       <button class="ctrl-btn" onclick="clearSearch()">清除</button>
     </div>
   </div>
 
-  <!-- 搜尋結果區 -->
   <div id="search-results" class="search-results"></div>
 
-  <!-- 字級與專注控制列 -->
   <div class="utility-bar">
     <div class="edition-badge" id="edition-badge">載入報刊中...</div>
     <div class="controls-group">
@@ -255,7 +340,7 @@
       <button class="ctrl-btn" onclick="setFontSize(14.5, this)">小</button>
       <button class="ctrl-btn active" onclick="setFontSize(16, this)">中</button>
       <button class="ctrl-btn" onclick="setFontSize(18, this)">大</button>
-      <button class="ctrl-btn" id="btn-focus" onclick="toggleFocus()">財經專注模式</button>
+      <button class="ctrl-btn" id="btn-focus" onclick="toggleFocus()">財經專注</button>
     </div>
   </div>
 
@@ -269,7 +354,24 @@
     </div>
   </header>
 
-  <div class="main-grid" id="paper-body">
+  <!-- 置頂：今日澳門氣象 -->
+  <section class="weather-banner">
+    <div class="weather-main-info">
+      <span class="section-kicker" style="margin-bottom:4px;">今日澳門氣象</span>
+      <div class="weather-temp-row">
+        <strong style="font-size:1rem;" id="w-summary"></strong>
+        <span class="weather-temp" id="w-temp"></span>
+      </div>
+      <div class="weather-stats">
+        <span id="w-humidity"></span>
+        <span id="w-wind"></span>
+        <span id="w-uv"></span>
+      </div>
+    </div>
+    <div class="weather-tip" id="w-tip"></div>
+  </section>
+
+  <div class="main-grid">
     <main class="left-column">
       <article>
         <span class="section-kicker">頭版財經要聞</span>
@@ -297,35 +399,22 @@
         </div>
       </article>
 
-      <hr class="divider-double">
+      <hr class="divider-line">
 
       <section class="world-section">
-        <span class="section-kicker gold">世界萬花筒・精選國際新聞</span>
-        <h2 class="article-headline" style="font-size:1.3rem;" id="world-headline"></h2>
+        <span class="section-kicker gold">世界萬花筒・重要議題與全球趣聞</span>
+        <h2 class="article-headline" style="font-size:1.25rem;" id="world-headline"></h2>
         <div class="world-grid" id="world-news"></div>
       </section>
     </main>
 
     <aside class="right-column">
-      <section class="weather-box">
-        <span class="section-kicker">今日澳門氣象</span>
-        <div class="weather-header">
-          <strong style="font-family:'Noto Serif TC',serif;font-size:1.05rem;" id="w-summary"></strong>
-          <span class="weather-temp" id="w-temp"></span>
-        </div>
-        <div class="weather-stats">
-          <span id="w-humidity"></span>
-          <span id="w-wind"></span>
-          <span id="w-uv"></span>
-        </div>
-        <div class="weather-tip" id="w-tip"></div>
-      </section>
-
+      <!-- 小物／美甲／美學選品（附實拍美照圖卡） -->
       <section class="feature-card">
         <span class="section-kicker gold" id="f-kicker"></span>
         <h3 class="sub-headline" style="margin-top:4px;" id="f-title"></h3>
-        <p style="font-size:0.87rem;color:var(--ink-sub);" id="f-intro"></p>
-        <ul class="feature-list" id="f-items"></ul>
+        <p style="font-size:0.86rem;color:var(--ink-sub);" id="f-intro"></p>
+        <div class="feature-list" id="f-items"></div>
       </section>
 
       <section class="editorial-note">
@@ -347,6 +436,12 @@
   let currentIndex = 0;
   let currentKeyword = '';
 
+  const cardThemes = [
+    { bg: 'linear-gradient(135deg, #F5E6E8 0%, #EAD7D1 100%)' },
+    { bg: 'linear-gradient(135deg, #E8ECEF 0%, #D9E2EC 100%)' },
+    { bg: 'linear-gradient(135deg, #F3EAD8 0%, #E6D7BE 100%)' }
+  ];
+
   async function initArchive() {
     try {
       const res = await fetch('./issues.json?v=' + Date.now());
@@ -357,7 +452,7 @@
       ).join('');
       renderIssue(0);
     } catch (e) {
-      document.getElementById('edition-badge').textContent = '無法讀取 issues.json，請確認檔案已上傳';
+      document.getElementById('edition-badge').textContent = '無法讀取 issues.json';
     }
   }
 
@@ -377,6 +472,14 @@
     document.getElementById('edition-badge').textContent = `${d.edition} ｜ 第 ${d.issue} 號`;
     document.getElementById('meta-date').textContent = `西元 ${d.date}`;
     document.getElementById('meta-lunar').textContent = d.lunar;
+
+    document.getElementById('w-summary').innerHTML = highlight(d.weather.summary, kw);
+    document.getElementById('w-temp').textContent = d.weather.temp;
+    document.getElementById('w-humidity').textContent = `💧 濕度 ${d.weather.humidity}`;
+    document.getElementById('w-wind').textContent = `🌬️ ${d.weather.wind}`;
+    document.getElementById('w-uv').textContent = `☀️ 紫外線 ${d.weather.uv}`;
+    document.getElementById('w-tip').innerHTML = `<strong>出門提醒：</strong>${highlight(d.weather.tip, kw)}`;
+
     document.getElementById('headline').innerHTML = highlight(d.headline, kw);
     document.getElementById('lead').innerHTML = highlight(d.lead, kw);
 
@@ -399,19 +502,30 @@
       `<div class="world-item"><h3 class="sub-headline">${highlight(w.title, kw)}</h3><p>${highlight(w.text, kw)}</p></div>`
     ).join('');
 
-    document.getElementById('w-summary').innerHTML = highlight(d.weather.summary, kw);
-    document.getElementById('w-temp').textContent = d.weather.temp;
-    document.getElementById('w-humidity').textContent = `💧 濕度：${d.weather.humidity}`;
-    document.getElementById('w-wind').textContent = `🌬️ ${d.weather.wind}`;
-    document.getElementById('w-uv').textContent = `☀️ 紫外線：${d.weather.uv}`;
-    document.getElementById('w-tip').innerHTML = `<strong>出門提醒：</strong>${highlight(d.weather.tip, kw)}`;
-
     document.getElementById('f-kicker').textContent = d.feature.kicker;
     document.getElementById('f-title').innerHTML = highlight(d.feature.title, kw);
     document.getElementById('f-intro').innerHTML = highlight(d.feature.intro, kw);
-    document.getElementById('f-items').innerHTML = d.feature.items.map(i =>
-      `<li><span class="feature-tag">${highlight(i.tag, kw)}</span><strong>${highlight(i.title, kw)}：</strong>${highlight(i.text, kw)}</li>`
-    ).join('');
+    document.getElementById('f-items').innerHTML = d.feature.items.map((item, i) => {
+      const theme = cardThemes[i % cardThemes.length];
+      const searchQuery = encodeURIComponent(item.title);
+      const imgKw = encodeURIComponent(item.image_keyword || item.title);
+      const photoUrl = `https://loremflickr.com/600/360/${imgKw}?lock=${(d.issue || 350) * 10 + i}`;
+      return `
+        <div class="feature-item-card">
+          <div class="feature-visual" style="background:${theme.bg};">
+            <img src="${photoUrl}" alt="${item.title}" onerror="this.style.display='none'">
+          </div>
+          <div class="feature-body">
+            <div>
+              <span class="feature-tag">${highlight(item.tag, kw)}</span>
+              <span class="feature-item-title">${highlight(item.title, kw)}</span>
+            </div>
+            <p class="feature-item-text">${highlight(item.text, kw)}</p>
+            <a class="visual-search-link" href="https://www.google.com/search?tbm=isch&q=${searchQuery}" target="_blank" rel="noopener">🔍 查看更多同款實拍圖 →</a>
+          </div>
+        </div>
+      `;
+    }).join('');
 
     document.getElementById('editorial').innerHTML = highlight(d.editorial, kw);
     document.getElementById('sign').textContent = d.sign;
@@ -433,8 +547,7 @@
     }
     const hits = [];
     allIssues.forEach((item, idx) => {
-      const fullText = JSON.stringify(item);
-      if (fullText.toLowerCase().includes(currentKeyword.toLowerCase())) {
+      if (JSON.stringify(item).toLowerCase().includes(currentKeyword.toLowerCase())) {
         hits.push({ idx, issue: item.issue, date: item.date, headline: item.headline });
       }
     });
@@ -442,7 +555,7 @@
     if (hits.length === 0) {
       box.innerHTML = `<div style="font-size:0.9rem;color:var(--ink-sub);">找不到包含「<strong>${currentKeyword}</strong>」的期數。</div>`;
     } else {
-      box.innerHTML = `<div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;color:var(--accent-red);">🔍 共在 ${hits.length} 期報紙中找到「${currentKeyword}」（點擊可直接跳轉並標亮）：</div>` +
+      box.innerHTML = `<div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;color:var(--accent-red);">🔍 共在 ${hits.length} 期報紙中找到「${currentKeyword}」（點擊跳轉）：</div>` +
         hits.map(h => `<div class="search-hit" onclick="jumpToHit(${h.idx})"><strong>第 ${h.issue} 號（${h.date}）</strong> — ${highlight(h.headline, currentKeyword)}</div>`).join('');
     }
     renderIssue(currentIndex);
@@ -452,12 +565,10 @@
     renderIssue(idx);
     document.getElementById('deep-read').classList.add('open');
   }
-
   function clearSearch() {
     document.getElementById('search-box').value = '';
     handleSearch('');
   }
-
   function setFontSize(px, btnEl) {
     document.documentElement.style.setProperty('--base-font-size', px + 'px');
     document.querySelectorAll('.controls-group .ctrl-btn').forEach(b => { if (!b.id.includes('focus')) b.classList.remove('active'); });
@@ -467,7 +578,7 @@
     document.body.classList.toggle('focus-mode');
     const btn = document.getElementById('btn-focus');
     btn.classList.toggle('active');
-    btn.textContent = document.body.classList.contains('focus-mode') ? '還原全版閱讀' : '財經專注模式';
+    btn.textContent = document.body.classList.contains('focus-mode') ? '還原全版' : '財經專注';
   }
   function toggleDeepRead(btn) {
     const content = btn.nextElementSibling;
